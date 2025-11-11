@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Timestamp Microservice</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 30px;
+      }
+      input {
+        padding: 5px;
+        font-size: 16px;
+        width: 300px;
+      }
+      button {
+        padding: 5px 10px;
+        font-size: 16px;
+      }
+      pre {
+        background: #f0f0f0;
+        padding: 15px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Timestamp Microservice</h1>
+    <p>Enter a date string (YYYY-MM-DD) or a Unix timestamp:</p>
+    <input
+      type="text"
+      id="dateInput"
+      placeholder="e.g., 2023-12-25 or 1450137600000"
+    />
+    <button onclick="getTimestamp()">Get Timestamp</button>
+    <h3>Result:</h3>
+    <pre id="result"></pre>
+
+    <script>
+      async function getTimestamp() {
+        const date = document.getElementById("dateInput").value;
+        const endpoint = date ? `/api/${date}` : `/api/`;
+        try {
+          const res = await fetch(endpoint);
+          const data = await res.json();
+          document.getElementById("result").textContent = JSON.stringify(
+            data,
+            null,
+            2
+          );
+        } catch (err) {
+          document.getElementById("result").textContent = "Error fetching data";
+        }
+      }
+    </script>
+  </body>
+</html>
